@@ -31,6 +31,7 @@ export const CatalogView: React.FC = () => {
     openPriceAlertModal,
     setCreateProductModalOpen,
     cargarDatosDemo,
+    currentUser,
   } = useApp();
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -148,12 +149,14 @@ export const CatalogView: React.FC = () => {
             </select>
           </div>
 
-          <button
-            onClick={() => setCreateProductModalOpen(true)}
-            className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold shadow hover:shadow-blue-500/25 transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
-          >
-            <span>+ Nuevo Producto</span>
-          </button>
+          {(currentUser?.rol === 'tienda' || currentUser?.rol === 'admin') && (
+            <button
+              onClick={() => setCreateProductModalOpen(true)}
+              className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold shadow hover:shadow-blue-500/25 transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
+            >
+              <span>+ Nuevo Producto</span>
+            </button>
+          )}
         </div>
       </div>
 
